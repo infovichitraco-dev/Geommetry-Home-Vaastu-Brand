@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Vaastu Launch Strategy | Vichitra Co.</title>
+    <style>
+        :root {
+            --bg-color: #faf7f9;
+            --bg-soft: #fff3fb;
+            --text-main: #2d262b;
+            --text-muted: #665b63;
+            --brand-pink: #d962a9;
+            --brand-purple: #77318a;
+            --brand-lilac: #f1def4;
+            --card-bg: #ffffff;
+            --border: #eedbee;
+            --shadow: 0 16px 45px rgba(119, 49, 138, 0.10);
+            --accent-gradient: linear-gradient(135deg, var(--brand-pink), var(--brand-purple));
+            --soft-gradient: linear-gradient(135deg, #fff2fa, #f4e8fb);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(217, 98, 169, 0.14), transparent 32%),
+                radial-gradient(circle at top right, rgba(119, 49, 138, 0.13), transparent 28%),
+                var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        a {
+            color: var(--brand-purple);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(119, 49, 138, 0.22);
+        }
+
+        a:hover { color: var(--brand-pink); }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 44px;
+            padding: 46px 28px 36px;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(130deg, rgba(217, 98, 169, 0.12), rgba(119, 49, 138, 0.10), transparent 62%);
+            pointer-events: none;
+        }
+
+        .header > * { position: relative; z-index: 1; }
+
+        .logo-wrap {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            margin: 0 auto 22px;
+            background: var(--card-bg);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 12px 28px rgba(119, 49, 138, 0.18);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-fallback {
+            display: none;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 1px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--brand-purple);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            line-height: 1.08;
+            font-weight: 800;
+            margin: 0 0 10px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.12rem;
+            font-weight: 500;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .top-nav a {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 9px 13px;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .top-nav a:hover {
+            background: var(--brand-purple);
+            color: white;
+            border-color: var(--brand-purple);
+        }
+
+        section { margin-top: 48px; }
+
+        h2 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin: 0 0 18px;
+            display: inline-block;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        .section-intro {
+            color: var(--text-muted);
+            margin: 0 0 18px;
+            max-width: 860px;
+        }
+
+        .hero-card {
+            background: var(--soft-gradient);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(119, 49, 138, 0.07);
+        }
+
+        .positioning-line {
+            font-size: clamp(1.45rem, 3vw, 2.1rem);
+            line-height: 1.25;
+            font-weight: 850;
+            margin: 0 0 14px;
+            color: var(--brand-purple);
+        }
+
+        .positioning-body {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            min-height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(119, 49, 138, 0.10);
+            border-color: var(--brand-pink);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 1.08rem;
+            color: var(--brand-purple);
+        }
+
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .number-pill {
+            display: inline-flex;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: white;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.025);
+        }
+
+        .styled-table th, .styled-table td {
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .styled-table tr:last-child td { border-bottom: none; }
+
+        .styled-table th {
+            background: #fdf0f7;
+            color: var(--brand-purple);
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .week-label {
+            font-weight: 850;
+            color: var(--brand-purple);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 850;
+            margin-right: 7px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+        }
+
+        .tag.reel { background: #fdf0f7; color: var(--brand-pink); border: 1px solid #f6d1e7; }
+        .tag.post { background: #f4eef7; color: var(--brand-purple); border: 1px solid #e1cbe8; }
+        .tag.note { background: #fff7fb; color: var(--text-muted); border: 1px solid var(--border); }
+
+        .content-item {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .content-item:last-child { margin-bottom: 0; }
+
+        .tabs {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 8px 24px rgba(119, 49, 138, 0.06);
+        }
+
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .tab-btn, .copy-btn, .print-btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--brand-purple);
+            border-radius: 999px;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover, .copy-btn:hover, .print-btn:hover {
+            border-color: var(--brand-pink);
+            box-shadow: 0 8px 18px rgba(119, 49, 138, 0.08);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-panel {
+            display: none;
+            background: var(--soft-gradient);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .tab-panel.active { display: block; }
+
+        .tab-panel h3 {
+            margin-top: 0;
+            color: var(--brand-purple);
+        }
+
+        .accordion {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .accordion-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .accordion-toggle {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: var(--text-main);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 850;
+        }
+
+        .accordion-toggle span:last-child {
+            color: var(--brand-purple);
+            font-size: 1.35rem;
+            line-height: 1;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 0 20px 20px;
+            color: var(--text-muted);
+        }
+
+        .accordion-item.open .accordion-content { display: block; }
+
+        .accordion-item.open .accordion-toggle span:last-child { transform: rotate(45deg); }
+
+        .message-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--brand-pink);
+            padding: 30px;
+            margin-top: 22px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .message-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .client-message {
+            white-space: pre-wrap;
+            color: var(--text-main);
+            font-size: 1.01rem;
+            margin: 0;
+        }
+
+        .checklist {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .checklist label {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .checklist input {
+            accent-color: var(--brand-purple);
+            margin-top: 5px;
+        }
+
+        .mini-note {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        .source-list {
+            columns: 2;
+            column-gap: 28px;
+            margin-top: 18px;
+        }
+
+        .source-list li {
+            break-inside: avoid;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 22px 12px; }
+            .header { padding: 34px 18px 28px; border-radius: 20px; }
+            .styled-table, .styled-table thead, .styled-table tbody, .styled-table th, .styled-table td, .styled-table tr { display: block; }
+            .styled-table thead { display: none; }
+            .styled-table tr { border-bottom: 1px solid var(--border); }
+            .styled-table tr:last-child { border-bottom: 0; }
+            .styled-table td { border-bottom: 0; padding: 16px; }
+            .source-list { columns: 1; }
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .header, .card, .hero-card, .tabs, .message-box, .checklist { box-shadow: none; }
+            .top-nav, .message-actions, .tab-buttons, .print-btn { display: none; }
+            .tab-panel { display: block !important; margin-bottom: 14px; }
+            .accordion-content { display: block !important; }
+            .accordion-toggle span:last-child { display: none; }
+            a { color: var(--text-main); border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo-wrap">
+            <img src="logo.png" alt="Vichitra Co. Logo" class="logo" id="brandLogo">
+            <div class="logo-fallback" id="logoFallback">VC</div>
+        </div>
+        <div class="eyebrow">Launch proposal</div>
+        <h1>Home Vaastu Brand Strategy</h1>
+        <p class="subtitle">Prepared for Paarth and Reema, Geommetry Box. A launch direction for a new Surat based Home Vaastu venture in collaboration with Guruji.</p>
+        <nav class="top-nav" aria-label="Page sections">
+            <a href="#positioning">Positioning</a>
+            <a href="#research">Research</a>
+            <a href="#content">Content Plan</a>
+            <a href="#interactive">Interactive Plan</a>
+            <a href="#commercials">Commercials</a>
+            <a href="#message">Client Message</a>
+        </nav>
+    </header>
+
+    <section id="positioning">
+        <h2>1. Strategic Positioning</h2>
+        <div class="hero-card">
+            <p class="positioning-line">Modern Home Vaastu for real Indian homes, where interior design meets traditional wisdom.</p>
+            <p class="positioning-body">The venture should feel practical, aesthetic, personalised and easy to apply. It should not look like a generic astrology page or a fear based remedy page. The strength of this launch is the combination of interior design understanding from Geommetry Box and traditional Vaastu guidance from Guruji.</p>
+        </div>
+
+        <div class="grid-container">
+            <div class="card">
+                <span class="number-pill">01</span>
+                <h3>New page, new identity</h3>
+                <p>Since this is a new offering and the final brand name is not locked yet, the page should start with a basic launch identity instead of directly posting random tips.</p>
+            </div>
+            <div class="card">
+                <span class="number-pill">02</span>
+                <h3>Premium but approachable</h3>
+                <p>The tone should feel warm, credible and simple. It should explain Vaastu in a way that modern homeowners, new flat buyers and families can understand.</p>
+            </div>
+            <div class="card">
+                <span class="number-pill">03</span>
+                <h3>Design plus Vaastu</h3>
+                <p>The strongest differentiation is showing how Vaastu can work with interiors, planning, colours, materials, layout and everyday home usage.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="research">
+        <h2>2. Market Research and Learnings</h2>
+        <p class="section-intro">The current Indian Vaastu content space is active, but most pages either look too generic or too fear driven. This gives the new brand a clear opportunity to become more modern, calm and home design led.</p>
+
+        <div class="grid-container">
+            <div class="card">
+                <h3>High market demand</h3>
+                <ul>
+                    <li>MahaVastu has a large education and consultation ecosystem with strong social presence.</li>
+                    <li>VastuRaviraj, Vastu Wisdom and Isha Vastu show that people actively consume Vaastu content online.</li>
+                    <li>Surat has visible local demand for Vaastu consultants, so the category already has awareness.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>What gets attention</h3>
+                <ul>
+                    <li>Mistake based reels such as entrance mistakes, kitchen mistakes and mirror placement.</li>
+                    <li>Room specific advice for bedroom, kitchen, mandir, bathroom and main door.</li>
+                    <li>New home and flat buying checklists that people can save before making a decision.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>What we should avoid</h3>
+                <ul>
+                    <li>Fear based language that makes Vaastu feel stressful.</li>
+                    <li>Overly generic tips without context or explanation.</li>
+                    <li>Visuals that look dated, cluttered or too spiritual for a modern interiors audience.</li>
+                </ul>
+            </div>
+        </div>
+
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Observed brand pattern</th>
+                    <th>What it tells us</th>
+                    <th>How we apply it</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Educational Vaastu tips</strong></td>
+                    <td>People want quick, usable guidance that makes them feel they learnt something.</td>
+                    <td>Use simple hooks, short formats and practical home examples.</td>
+                </tr>
+                <tr>
+                    <td><strong>No demolition remedies</strong></td>
+                    <td>People are scared that Vaastu means breaking the house or changing everything.</td>
+                    <td>Position the brand around guidance, balance and doable corrections.</td>
+                </tr>
+                <tr>
+                    <td><strong>Guru credibility</strong></td>
+                    <td>Trust matters because Vaastu is an advice led category.</td>
+                    <td>Use Guruji as a calm expert voice through interviews, explanations and consultation moments.</td>
+                </tr>
+                <tr>
+                    <td><strong>Room wise guidance</strong></td>
+                    <td>Content becomes more saveable when it solves one specific room problem.</td>
+                    <td>Create reels and carousels for entrance, kitchen, bedroom, mandir, bathroom and floor plans.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="accordion" aria-label="Research details">
+            <div class="accordion-item open">
+                <button class="accordion-toggle" type="button"><span>Competitor content pattern</span><span>+</span></button>
+                <div class="accordion-content">
+                    Brands in the Vaastu category usually grow through simple educational reels, quick mistake checks, practical home remedies, before buying a home guidance, direction based advice and Guru led consultation credibility. The new page should follow these strong formats, but design them in a more refined and interior friendly way.
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-toggle" type="button"><span>Best angle for this venture</span><span>+</span></button>
+                <div class="accordion-content">
+                    The best angle is not only Vaastu tips. The better angle is Home Vaastu for modern Indian homes. This lets the brand talk to people who care about interiors, floor plans, buying a new flat, redesigning a room or making their existing home feel more balanced.
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-toggle" type="button"><span>Research disclaimer</span><span>+</span></button>
+                <div class="accordion-content">
+                    Follower counts and engagement numbers change over time. The research has been used to understand category direction, content formats and audience behaviour, not to make fixed performance claims.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pillars">
+        <h2>3. The 6 Launch Content Pillars</h2>
+        <p class="section-intro">The first month should build trust, explain the collaboration and create useful content before pushing services too heavily.</p>
+        <div class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+            <div class="card">
+                <h3>1. Brand Introduction</h3>
+                <p>Explain the new venture, the collaboration and why this page exists.</p>
+            </div>
+            <div class="card">
+                <h3>2. Guru Credibility</h3>
+                <p>Introduce Guruji through simple, grounded videos that feel human and trustworthy.</p>
+            </div>
+            <div class="card">
+                <h3>3. Practical Tips</h3>
+                <p>Saveable content for entrance, kitchen, bedroom, flat buying and everyday home planning.</p>
+            </div>
+            <div class="card">
+                <h3>4. Myth Breaking</h3>
+                <p>Break fears around Vaastu, especially demolition, direction panic and generic assumptions.</p>
+            </div>
+            <div class="card">
+                <h3>5. Design plus Vaastu</h3>
+                <p>Show how interior planning, furniture placement, colours and materials can support Vaastu thinking.</p>
+            </div>
+            <div class="card">
+                <h3>6. Launch Visibility</h3>
+                <p>Use the Surat exhibition as a trust building and community led launch moment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="content">
+        <h2>4. Content Outline for Introduction Month</h2>
+        <p class="section-intro">A structured four week roadmap incorporating 8 reels and 4 posts or carousels.</p>
+
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%">Week</th>
+                    <th>Content Flow and Themes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="week-label">Week 1</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Introductions and Trust</span>
+                    </td>
+                    <td>
+                        <div class="content-item"><span class="tag reel">Reel 1</span> <strong>Introducing the Venture:</strong> Hook: A beautiful home should not just look good, it should feel right.</div>
+                        <div class="content-item"><span class="tag reel">Reel 2</span> <strong>Meet Guruji:</strong> Hook: Before we talk about Vaastu, meet the person behind the guidance.</div>
+                        <div class="content-item"><span class="tag post">Carousel 1</span> <strong>The Collaboration:</strong> Present Geommetry Box, Guruji and the new Surat offering as a thoughtful home guidance venture.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="week-label">Week 2</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Myth Breaking</span>
+                    </td>
+                    <td>
+                        <div class="content-item"><span class="tag reel">Reel 3</span> <strong>No Demolition:</strong> Hook: Vaastu ka matlab ghar todna nahi hota.</div>
+                        <div class="content-item"><span class="tag reel">Reel 4</span> <strong>3 Entrance Mistakes:</strong> Hook: Your entrance is the first energy point of your home.</div>
+                        <div class="content-item"><span class="tag post">Carousel 2</span> <strong>Myths versus Facts:</strong> Break myths like all south facing homes are bad and Vaastu always needs demolition.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="week-label">Week 3</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Room by Room Value</span>
+                    </td>
+                    <td>
+                        <div class="content-item"><span class="tag reel">Reel 5</span> <strong>Kitchen Vaastu:</strong> Hook: Modular kitchen beautiful hai, but kya energy balanced hai?</div>
+                        <div class="content-item"><span class="tag reel">Reel 6</span> <strong>Bedroom Vaastu:</strong> Hook: Agar bedroom mein rest nahi mil raha, placement check karo.</div>
+                        <div class="content-item"><span class="tag post">Carousel 3</span> <strong>Room Wise Checklist:</strong> Clean, saveable checklists for entrance, living room, kitchen, bedroom, mandir and bathroom.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="week-label">Week 4</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Event and Action</span>
+                    </td>
+                    <td>
+                        <div class="content-item"><span class="tag reel">Reel 7</span> <strong>Flat Buying Check:</strong> Hook: Flat book karne se pehle yeh 5 cheezein zaroor check karo.</div>
+                        <div class="content-item"><span class="tag reel">Reel 8</span> <strong>Surat Launch:</strong> Hook: Surat, let us talk about the energy of your home. Includes exhibition cutaways and visitor interactions.</div>
+                        <div class="content-item"><span class="tag post">Carousel 4</span> <strong>What is Home Vaastu:</strong> Explain what it means, why it matters and how it supports modern living.</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="interactive">
+        <h2>5. Interactive Launch Planner</h2>
+        <p class="section-intro">Use these tabs to quickly view the details for the main areas of the launch.</p>
+
+        <div class="tabs">
+            <div class="tab-buttons" role="tablist" aria-label="Launch planning tabs">
+                <button class="tab-btn active" type="button" data-tab="reels">Reels</button>
+                <button class="tab-btn" type="button" data-tab="carousels">Carousels</button>
+                <button class="tab-btn" type="button" data-tab="style">Visual Style</button>
+                <button class="tab-btn" type="button" data-tab="shoot">Shoot Plan</button>
+            </div>
+
+            <div class="tab-panel active" id="tab-reels">
+                <h3>Reel approach</h3>
+                <p>Keep reels expert led but not heavy. Use Guruji for credibility, and use interiors, doors, corners, floor plans, hands pointing to layouts and detail shots to make the reels visually premium.</p>
+                <p><span class="tag reel">Best hooks</span> Avoid this entrance mistake. Vaastu ka matlab tod phod nahi hota. Flat book karne se pehle yeh check karo. Bedroom mein rest nahi mil raha?</p>
+            </div>
+
+            <div class="tab-panel" id="tab-carousels">
+                <h3>Carousel approach</h3>
+                <p>Carousels should be clean, saveable and easy to understand. They can use short slides, simple icons, room wise checklists, myth versus fact cards and premium interior style backgrounds.</p>
+                <p><span class="tag post">Best formats</span> What is Home Vaastu. Myths versus facts. Room wise checklist. Introducing the collaboration.</p>
+            </div>
+
+            <div class="tab-panel" id="tab-style">
+                <h3>Visual and language direction</h3>
+                <p>The visual identity should feel calm, premium and home centric. Use soft neutrals, warm pinks, muted purples, clean typography and editorial layouts. Use simple Hinglish for spoken reels and clean English or easy bilingual text for carousels.</p>
+                <p><span class="tag note">Tone</span> Practical, calm, respectful, modern, not fear based.</p>
+            </div>
+
+            <div class="tab-panel" id="tab-shoot">
+                <h3>Surat exhibition shoot plan</h3>
+                <p>Use the exhibition on 7 June to capture Guruji on camera, natural consultation moments, visitor interactions, details of charts or floor plans, calm talking head videos and behind the scenes footage.</p>
+                <p><span class="tag note">Output goal</span> Enough raw material for introduction reels, expert advice reels, trust building reels and launch cutaways.</p>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h3 style="margin-top: 0; color: var(--brand-purple);">Launch checklist</h3>
+            <label><input type="checkbox"> Finalise brand name or working page name.</label>
+            <label><input type="checkbox"> Lock Instagram bio and page positioning.</label>
+            <label><input type="checkbox"> Decide the first month reel covers and carousel template style.</label>
+            <label><input type="checkbox"> Prepare Guruji questions for exhibition shoot.</label>
+            <label><input type="checkbox"> Clarify travel tickets and transport handling.</label>
+            <p class="mini-note">This checklist is only for internal planning inside the page. It does not save data after refresh.</p>
+        </div>
+    </section>
+
+    <section id="commercials">
+        <h2>6. Deliverables, Branding Scope and Commercials</h2>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Included in Scope</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Monthly Deliverables</strong></td>
+                    <td>8 reels and 4 posts or carousels. Includes content planning, caption direction and posting direction.</td>
+                </tr>
+                <tr>
+                    <td><strong>Basic Launch Branding</strong></td>
+                    <td>
+                        <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--text-muted);">
+                            <li>Brand direction and page positioning.</li>
+                            <li>Instagram bio direction.</li>
+                            <li>Visual mood and colour direction.</li>
+                            <li>Font and graphic style direction.</li>
+                            <li>Reel cover style and carousel template style.</li>
+                            <li>Highlight cover direction.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Shoot Support</strong></td>
+                    <td>Surat exhibition shoot planning and capture with Guruji available on 7 June. Three people from our team will be coming for the shoot.</td>
+                </tr>
+                <tr>
+                    <td><strong>Commercials</strong></td>
+                    <td><strong>₹15,000</strong> for the complete monthly scope, same as Geommetry Box.</td>
+                </tr>
+                <tr>
+                    <td><strong>Logistics Note</strong></td>
+                    <td>Food and stay will be taken care of from the client side. Travel charges or tickets to be mutually clarified.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="sources">
+        <h2>7. Research Sources Referenced</h2>
+        <p class="section-intro">These sources were used as market signals and content pattern references for the proposal direction.</p>
+        <ul class="source-list">
+            <li><a href="https://mahavastu.com/" target="_blank" rel="noopener">MahaVastu website</a></li>
+            <li><a href="https://www.instagram.com/mahavastu/" target="_blank" rel="noopener">MahaVastu Instagram</a></li>
+            <li><a href="https://www.instagram.com/vasturaviraj/" target="_blank" rel="noopener">VastuRaviraj Instagram</a></li>
+            <li><a href="https://www.instagram.com/vastu_wisdom/" target="_blank" rel="noopener">Vastu Wisdom Instagram</a></li>
+            <li><a href="https://www.instagram.com/isha.vastu/" target="_blank" rel="noopener">Isha Vastu Instagram</a></li>
+            <li><a href="https://vaastudevayah.com/" target="_blank" rel="noopener">Vaastu Devayah Namah website</a></li>
+            <li><a href="https://www.justdial.com/Surat/Vastu-Shastra-Consultants/nct-10515999" target="_blank" rel="noopener">Justdial Surat Vaastu consultants listing</a></li>
+        </ul>
+        <p class="mini-note">Note: Social media numbers and engagement keep changing. These references are used to understand positioning and content direction.</p>
+    </section>
+
+    <section id="message">
+        <h2>8. Client Message Draft</h2>
+        <p class="section-intro">This version includes the research summary, launch logic, deliverables, pricing and the travel charge question in one clean message.</p>
+
+        <div class="message-box">
+            <pre class="client-message" id="clientMessage">Hi Paarth and Reema,
+
+For the new Home Vaastu venture, since this will be a completely new page and a new offering, we feel it should have its own basic branding direction from the beginning. Also, since the brand name is not locked yet, the first step should be to create a clear launch identity, page positioning, visual language and content tone.
+
+We looked at the current Vaastu space in India. Strong pages are growing through practical education, myth breaking, room wise guidance, Guru led credibility and remedies that do not require demolition. This clearly shows that there is demand for Vaastu content, but to stand out, our page should not look generic or fear based. It should feel premium, modern, simple and connected to real home design.
+
+The strongest positioning for this venture can be: Modern Home Vaastu for real Indian homes, where interior design meets traditional wisdom. The strength here is that Geommetry Box brings interior design understanding, while Guruji brings traditional knowledge and trust.
+
+For the launch month, the content can focus on introducing the new venture, introducing Guruji, explaining what Home Vaastu means, breaking common myths, and creating simple practical content around entrance, kitchen, bedroom, new home buying checklist and no demolition remedies.
+
+We can keep the monthly deliverables the same as Geommetry Box: 8 reels and 4 posts or carousels, plus monthly content planning, caption direction, posting direction and basic launch branding support.
+
+The basic branding support will include page positioning, Instagram bio direction, visual mood, colour direction, font and graphic style direction, reel cover style, carousel template style and highlight cover direction.
+
+Since Guruji will be available during the Surat exhibition on 7 June, we can use that opportunity to shoot strong introduction content, expert led reels, visitor interaction moments and behind the scenes content for the launch month.
+
+For this complete monthly scope, including social media deliverables and basic launch branding direction, the quote will be ₹15,000, same as Geommetry Box.
+
+Also, for the Surat shoot, three people from our team will be coming. As discussed, food and stay will be taken care of from your side. We can just align once on how the travel charges or tickets will be handled.</pre>
+            <div class="message-actions">
+                <button class="copy-btn" type="button" id="copyMessage">Copy message</button>
+                <button class="print-btn" type="button" onclick="window.print()">Print or save as PDF</button>
+            </div>
+            <p class="mini-note" id="copyStatus" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        Prepared by Vichitra Co. for Geommetry Box Home Vaastu launch planning.
+    </footer>
+</div>
+
+<script>
+    const logo = document.getElementById('brandLogo');
+    const fallback = document.getElementById('logoFallback');
+    logo.addEventListener('error', () => {
+        logo.style.display = 'none';
+        fallback.style.display = 'flex';
+    });
+
+    document.querySelectorAll('.accordion-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+            const item = button.closest('.accordion-item');
+            item.classList.toggle('open');
+        });
+    });
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const target = button.dataset.tab;
+            tabButtons.forEach((btn) => btn.classList.remove('active'));
+            tabPanels.forEach((panel) => panel.classList.remove('active'));
+            button.classList.add('active');
+            document.getElementById(`tab-${target}`).classList.add('active');
+        });
+    });
+
+    const copyButton = document.getElementById('copyMessage');
+    const copyStatus = document.getElementById('copyStatus');
+    const clientMessage = document.getElementById('clientMessage');
+
+    copyButton.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(clientMessage.innerText);
+            copyStatus.textContent = 'Message copied.';
+        } catch (error) {
+            copyStatus.textContent = 'Copy did not work in this browser. Please select the message and copy it manually.';
+        }
+    });
+</script>
+
+</body>
+</html>
